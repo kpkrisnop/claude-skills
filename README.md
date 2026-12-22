@@ -1,34 +1,42 @@
-# Obsidian Vault Kit
+# Claude Skills
 
-A Claude Code plugin that sets up an Obsidian vault and lets Claude file notes into it.
+Skills for Claude Code.
 
 | Skill | What it does |
 |---|---|
-| `setup` | Asks a few questions (name, note language, topics, location), builds the vault and points Claude at it |
-| `capture` | Files notes as you talk. Say "save this", or share a link or a PDF |
-| `lint` | Checks the vault for broken links, notes missing from the index, and similar problems. Read-only |
+| `vault-setup` | Asks a few questions (name, note language, topics, location), builds an Obsidian vault and points Claude at it |
+| `capture` | Files notes into the vault as you talk. Say "save this", or share a link or a PDF |
+| `quick-and-dirty` | Builds the thing fast: at most 3 questions, no narration. Say "quick" or "just make it" |
+| `show-me` | Proves finished work with screenshots and picture boards instead of long text. Say "show me" |
 
 ## Install
 
-Requirements: the Claude Mac app (use the **Code** tab) or the Claude Code CLI, and [Obsidian](https://obsidian.md).
+With Node.js installed:
 
-In a Claude Code session, run:
+```bash
+npx skills add kpkrisnop/claude-skills -g -a claude-code
+```
+
+Pick the skills you want, then restart Claude Code. `capture` needs `vault-setup`.
+
+Or as plugins, inside a Claude Code session:
 
 ```
-/plugin marketplace add kpkrisnop/obsidian-vault-kit
+/plugin marketplace add kpkrisnop/claude-skills
 /plugin install obsidian-vault@obsidian-vault-kit
+/plugin install work-style@obsidian-vault-kit
 ```
 
-Then say **"set up my vault"**.
+For the vault, install [Obsidian](https://obsidian.md) and say **"set up my vault"**.
 
-A local folder path also works in place of `kpkrisnop/obsidian-vault-kit`.
+The `show-me` scripts need a Mac, Google Chrome and [uv](https://docs.astral.sh/uv/).
 
-## Where things live
+## Where the vault settings live
 
 - `~/.claude/obsidian-vault.json` holds the vault path, the user's name and the note language.
 - A marked block in `~/.claude/CLAUDE.md` tells every session where the vault is.
-- `<vault>/CLAUDE.md` holds the filing rules, personalised by `setup`.
+- `<vault>/CLAUDE.md` holds the filing rules, personalised by `vault-setup`.
 
-To change any answer later, run `setup` again.
+To change any answer later, run `vault-setup` again.
 
-The skills come from KP's own `obsidian-capture` and `obsidian-lint` skills. A fix to either belongs in both copies.
+These are generalised copies of KP's own skills. A fix to one belongs in both copies.

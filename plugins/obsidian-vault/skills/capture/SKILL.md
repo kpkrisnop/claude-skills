@@ -15,7 +15,7 @@ All three end the same: write the note, update `index.md`, append to the session
 
 ## Vault root
 
-Read `~/.claude/obsidian-vault.json` once per session. It holds `vault` (the absolute vault root), `name` (what to call the user) and `language` (the language to write notes in). **If the file is missing, stop and run the `setup` skill first.**
+Read `~/.claude/obsidian-vault.json` once per session. It holds `vault` (the absolute vault root), `name` (what to call the user) and `language` (the language to write notes in). **If the file is missing, stop and run the `vault-setup` skill first.**
 
 Write every note in the configured `language`, and pass `name` and `language` to both sub-agents.
 

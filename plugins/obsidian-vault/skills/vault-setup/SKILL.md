@@ -1,11 +1,11 @@
 ---
-name: setup
-description: First-time setup of the user's Obsidian vault. Asks a few questions, creates or adopts the vault folder, writes its CLAUDE.md, index.md and templates, and saves ~/.claude/obsidian-vault.json so the capture and lint skills know where the vault is. Use when the user says "set up my vault", "set up Obsidian", "/setup", or when capture or lint report that ~/.claude/obsidian-vault.json is missing. Also use to change the answers later ("rename me", "change my note language", "move my vault").
+name: vault-setup
+description: First-time setup of the user's Obsidian vault. Asks a few questions, creates or adopts the vault folder, writes its CLAUDE.md, index.md and templates, and saves ~/.claude/obsidian-vault.json so the capture skill knows where the vault is. Use when the user says "set up my vault", "set up Obsidian", "/vault-setup", or when capture reports that ~/.claude/obsidian-vault.json is missing. Also use to change the answers later ("rename me", "change my note language", "move my vault").
 ---
 
-# setup
+# vault-setup
 
-Sets up one Obsidian vault for the `capture` and `lint` skills. The user may not be technical. Use plain words, keep each message short, and never show them shell commands or JSON.
+Sets up one Obsidian vault for the `capture` skill. The user may not be technical. Use plain words, keep each message short, and never show them shell commands or JSON.
 
 ## 1. Check what's already there
 
@@ -28,7 +28,7 @@ Use AskUserQuestion. Ask all four in one call:
 
 Templates live in `vault-template/`, next to this file.
 
-1. Create the vault folder if missing, then the folders `10 Sessions`, `20 Projects`, `30 Learning/Articles`, `30 Learning/Books`, `30 Learning/Courses`, `40 Knowledge`, `50 Areas`, `60 Resources`, `70 Archive`. The skills depend on these exact names, so don't translate or rename them.
+1. Create the vault folder if missing, then the folders `10 Sessions`, `20 Projects`, `30 Learning/Articles`, `30 Learning/Books`, `30 Learning/Courses`, `40 Knowledge`, `50 Areas`, `60 Resources`, `70 Archive`. The `capture` skill depends on these exact names, so don't translate or rename them.
 2. Copy `vault-template/Templates/` into the vault. **Never overwrite a file that already exists.**
 3. Write `CLAUDE.md` from `vault-template/CLAUDE.md`, filling `{{NAME}}`, `{{LANGUAGE}}`, `{{VAULT}}` and `{{USES}}`. `{{USES}}` is a short bullet list of their chosen topics, each with the folder it files to:
    - A topic that never ends (health, family, cooking, the garden) → an area in `50 Areas/`.
@@ -55,7 +55,7 @@ Ensure `~/.claude/CLAUDE.md` contains this block, with the placeholders filled. 
 ```
 <!-- obsidian-vault:start -->
 ## My Obsidian vault
-My notes live in an Obsidian vault at `<vault path>`. When I say "my vault", "my notes" or ask to look something up, search there, reading its `index.md` first. When something worth keeping comes up, or I say "save this" or "remember this", use the `capture` skill. "Check my vault" means the `lint` skill. Call me <name> and write notes in <language>.
+My notes live in an Obsidian vault at `<vault path>`. When I say "my vault", "my notes" or ask to look something up, search there, reading its `index.md` first. When something worth keeping comes up, or I say "save this" or "remember this", use the `capture` skill. Call me <name> and write notes in <language>.
 <!-- obsidian-vault:end -->
 ```
 
@@ -64,6 +64,5 @@ My notes live in an Obsidian vault at `<vault path>`. When I say "my vault", "my
 In three or four short lines, tell them:
 - where the vault is, and how to open it: open Obsidian, choose "Open folder as vault", and pick that folder.
 - how to use it: talk normally and say "save this" when something is worth keeping. Any URL or PDF they share gets filed too.
-- that "check my vault" looks for problems.
 
 Then offer to save a first note together.

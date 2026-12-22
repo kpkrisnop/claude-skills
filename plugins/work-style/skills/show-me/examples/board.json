@@ -1,0 +1,60 @@
+{
+  "title": "Clock board audit: 3 fixed, 1 to check",
+  "panels": [
+    {
+      "images": [
+        {
+          "path": "/path/to/before.png",
+          "crop": [
+            1424,
+            1049,
+            540,
+            450
+          ],
+          "marks": [
+            [
+              1847,
+              1187,
+              66,
+              225
+            ]
+          ]
+        }
+      ],
+      "tag": "fixed",
+      "caption": "Board said 1500uF, parts list said 470uF. Both now say 1500uF.",
+      "source": "optional: where the image came from"
+    },
+    {
+      "images": [
+        {
+          "path": "/path/to/before.png",
+          "crop": [
+            1386,
+            352,
+            540,
+            502
+          ],
+          "label": "Before"
+        },
+        {
+          "path": "/path/to/after.png",
+          "crop": [
+            1386,
+            352,
+            540,
+            502
+          ],
+          "label": "After"
+        }
+      ],
+      "tag": "fixed",
+      "caption": "Pin labels were too small to print cleanly. Now 1 mm tall.",
+      "wide": true
+    },
+    {
+      "number": "33",
+      "caption": "parts checked against the parts list"
+    }
+  ]
+}

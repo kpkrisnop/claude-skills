@@ -1,7 +1,6 @@
 # Claude — {{NAME}}'s Obsidian Vault
 
-How {{NAME}}'s vault is organised, and how notes get into it. The `capture` skill follows these rules. The `lint` skill checks them.
-
+How {{NAME}}'s vault is organised, and how notes get into it. The `capture` skill follows these rules.
 Vault path: `{{VAULT}}`
 
 Write notes in **{{LANGUAGE}}**. Folder names, frontmatter keys and tags stay in English, because the skills depend on them.
